@@ -92,7 +92,7 @@ public class OpenClient extends Operations {
   }
 
   private OpenClient(Builder b) {
-    if (b.appId == null || b.appId.isEmpty() || b.appSecret == null || b.appSecret.isEmpty()) {
+    if (!b.explicitTokenOnly && (b.appId == null || b.appId.isEmpty() || b.appSecret == null || b.appSecret.isEmpty())) {
       throw new IllegalArgumentException("appId and appSecret are required");
     }
     this.appId = b.appId;
@@ -123,6 +123,12 @@ public class OpenClient extends Operations {
     return new Builder(appId, appSecret);
   }
 
+  static Builder operatorBuilder() {
+    Builder builder = new Builder(null, null);
+    builder.explicitTokenOnly = true;
+    return builder;
+  }
+
   /** A client's options. */
   public static final class Builder {
     private final String appId;
@@ -134,6 +140,7 @@ public class OpenClient extends Operations {
     private long refreshBeforeSeconds = 300;
     private long retryBaseMillis = 500;
     private String userAgent;
+    private boolean explicitTokenOnly;
 
     private Builder(String appId, String appSecret) {
       this.appId = appId;
