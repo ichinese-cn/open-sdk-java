@@ -2436,4 +2436,67 @@ public abstract class Operations {
   public Map<String, Object> getGrayCommunityPostCounts(Map<String, Object> query) {
     return getGrayCommunityPostCounts(query, null);
   }
+
+  /**
+   * List the authorized user's institutions (<code>GET /gray/me/organizations</code>; user token; scopes: me:organizations:readonly).
+   *
+   * @param query the query parameters (<code>page_size</code>, <code>page_token</code>), or null
+   * @param options which token to call with (null: the app token, when the operation takes one)
+   * @return the JSON answer
+   * @throws cn.ichinese.open.OpenApiException on an error answer or a failure
+   */
+  public Map<String, Object> listGrayMyOrganizations(Map<String, Object> query, RequestOptions options) {
+    return call(new CallSpec("listGrayMyOrganizations", "GET", "/gray/me/organizations", "user").query(query), options);
+  }
+
+  /**
+   * List the authorized user's institutions (<code>GET /gray/me/organizations</code>; user token; scopes: me:organizations:readonly), with no options: the app token when the operation takes one.
+   *
+   * @param query the query parameters (<code>page_size</code>, <code>page_token</code>), or null
+   * @return the JSON answer
+   */
+  public Map<String, Object> listGrayMyOrganizations(Map<String, Object> query) {
+    return listGrayMyOrganizations(query, null);
+  }
+
+  /**
+   * Every item of {@link #listGrayMyOrganizations}, page after page (the next page is fetched while iterating).
+   *
+   * @param query the query parameters without <code>page_token</code> (<code>page_size</code> defaults to 100), or null
+   * @param options which token to call with
+   * @return the items
+   */
+  public Iterable<Map<String, Object>> listGrayMyOrganizationsAll(Map<String, Object> query, RequestOptions options) {
+    return iterate(new CallSpec("listGrayMyOrganizations", "GET", "/gray/me/organizations", "user").query(query), options);
+  }
+
+  /**
+   * Every item of {@link #listGrayMyOrganizations}, page after page, with no options: the app token when the operation takes one.
+   *
+   * @param query the query parameters without <code>page_token</code> (<code>page_size</code> defaults to 100), or null
+   * @return the items
+   */
+  public Iterable<Map<String, Object>> listGrayMyOrganizationsAll(Map<String, Object> query) {
+    return listGrayMyOrganizationsAll(query, null);
+  }
+
+  /**
+   * Get the authorized user's teacher certification and expiry date (<code>GET /gray/me/teacher-certification</code>; user token; scopes: me:teacher:certification:readonly).
+   *
+   * @param options which token to call with (null: the app token, when the operation takes one)
+   * @return the JSON answer
+   * @throws cn.ichinese.open.OpenApiException on an error answer or a failure
+   */
+  public Map<String, Object> getGrayMyTeacherCertification(RequestOptions options) {
+    return call(new CallSpec("getGrayMyTeacherCertification", "GET", "/gray/me/teacher-certification", "user"), options);
+  }
+
+  /**
+   * Get the authorized user's teacher certification and expiry date (<code>GET /gray/me/teacher-certification</code>; user token; scopes: me:teacher:certification:readonly), with no options: the app token when the operation takes one.
+   *
+   * @return the JSON answer
+   */
+  public Map<String, Object> getGrayMyTeacherCertification() {
+    return getGrayMyTeacherCertification(null);
+  }
 }

@@ -11,7 +11,7 @@ public final class Meta {
   private Meta() {}
 
   /** The SDK's version (it follows the open API's). */
-  public static final String VERSION = "1.0.0-rc.11";
+  public static final String VERSION = "1.0.0-rc.12";
 
   /** The open API's address from the release configuration (sdks/release.json); the client's <code>baseUrl</code> overrides it. */
   public static final String DEFAULT_BASE_URL = "https://open.ichinese.cn";
@@ -60,6 +60,8 @@ public final class Meta {
       "me:learning:readonly",
       "me:words:readonly",
       "me:words",
+      "me:organizations:readonly",
+      "me:teacher:certification:readonly",
       "insights:readonly"
   );
 
@@ -220,6 +222,8 @@ public final class Meta {
     m.put("listGrayAvatarFrames", List.of("app"));
     m.put("assignGrayAvatarFrame", List.of("app"));
     m.put("getGrayCommunityPostCounts", List.of("app"));
+    m.put("listGrayMyOrganizations", List.of("user"));
+    m.put("getGrayMyTeacherCertification", List.of("user"));
     OPERATION_TOKENS = Collections.unmodifiableMap(m);
   }
 
@@ -301,6 +305,10 @@ public final class Meta {
   public static final String SCOPE_ME_WORDS_READONLY = "me:words:readonly";
   /** The scope <code>me:words</code>. */
   public static final String SCOPE_ME_WORDS = "me:words";
+  /** The scope <code>me:organizations:readonly</code>. */
+  public static final String SCOPE_ME_ORGANIZATIONS_READONLY = "me:organizations:readonly";
+  /** The scope <code>me:teacher:certification:readonly</code>. */
+  public static final String SCOPE_ME_TEACHER_CERTIFICATION_READONLY = "me:teacher:certification:readonly";
   /** The scope <code>insights:readonly</code>. */
   public static final String SCOPE_INSIGHTS_READONLY = "insights:readonly";
 }
